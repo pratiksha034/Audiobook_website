@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+    <h2 class="text-center mb-5 feedback-title">{{ 'Feedback' if session.get('lang')=='en' else 'प्रतिक्रिया' }}</h2>
+
+    <div class="card shadow-lg mx-auto mb-5 feedback-card" style="max-width: 1800px; border-radius: 15px;">
+        <div class="card-body p-md-5">
+            <form action="{{ url_for('feedback_combined_page') }}" method="POST">
+                <div class="mb-4">
+                    <input type="text" name="user_name"
+                        placeholder="{{ 'Your Name' if session.get('lang')=='en' else 'तुमचे नाव' }}" required
+                        class="form-control form-control-lg rounded-pill feedback-input"
+                        style="font-size: 1.25rem; height: 60px; padding-left: 25px;">
+                </div>
+
+                <div class="mb-4">
+                    <textarea name="comment"
+                        placeholder="{{ 'Your Comment' if session.get('lang')=='en' else 'आपली प्रतिक्रिया' }}" required
+                        class="form-control form-control-lg rounded feedback-input" rows="5"
+                        style="font-size: 1.1rem; padding: 15px;"></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label rating-label" style="font-size: 1.2rem;">{{ 'Rating' if
+                        session.get('lang')=='en' else
+                        'रेटिंग' }}:</label>
+                    <select name="stars" class="form-select form-select-lg feedback-select" required
+                        style="height: 55px; font-size: 1.1rem;">
+                        <option value="1">1 ⭐</option>
+                        <option value="2">2 ⭐</option>
+                        <option value="3">3 ⭐</option>
+                        <option value="4">4 ⭐</option>
+                        <option value="5">5 ⭐</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <input type="text" name="award"
+                        placeholder="{{ 'Award (optional)' if session.get('lang')=='en' else 'पुरस्कार (ऐच्छिक)' }}"
+                        class="form-control form-control-lg rounded-pill feedback-input"
+                        style="font-size: 1.15rem; height: 55px; padding-left: 25px;">
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg px-5 submit-btn" style="font-size: 1.25rem;">
+                        {{ 'Submit' if session.get('lang')=='en' else 'सबमिट करा' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h3 class="text-center mb-4 latest-feedback-heading">{{ 'Latest Feedback' if session.get('lang')=='en' else 'अलीकडील
+        प्रतिक्रिया' }}</h3>
+
+    <div class="row justify-content-center">
+        {% for fb in latest_feedbacks %}
+        <div class="col-lg-8 col-md-10 col-sm-12 mb-4">
+            <div class="card shadow-sm rounded p-4 feedback-item-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                    <h5 class="mb-2 feedback-user-name">{{ fb.user_name }}</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        {% for i in range(1,6) %}
+                        {% if i <= fb.stars %} <span class="star filled me-1"></span>
+                            {% else %}
+                            <span class="star empty me-1"></span>
+                            {% endif %}
+                            {% endfor %}
+                            {% if fb.award %}
+                            <span class="badge bg-success ms-2 feedback-award-badge">{{ fb.award }}</span>
+                            {% endif %}
+                    </div>
+                </div>
+
+                <p class="mb-2 feedback-comment" style="font-size: 1.1rem;">{{ fb.comment }}</p>
+                <small class="text-muted">{{ fb.created_at.strftime('%B %d, %Y') }}</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #ffe6eb;
+        /* light pink background */
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    h2 {
+        color: #d81b60;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    /* Card container similar to your uploaded image */
+    .form-card {
+        background: #fff;
+        border: 1px solid #f8bbd0;
+        border-radius: 12px;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 50px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #c2185b;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+    }
+
+    /* Input and textarea boxes */
+    .form-control,
+    .form-select {
+        border: 1px solid #e1a4ba;
+        border-radius: 6px;
+        padding: 12px 15px;
+        font-size: 1rem;
+        color: #333;
+        background-color: #fff;
+        width: 100%;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #ec407a;
+        box-shadow: 0 0 0 0.2rem rgba(236, 64, 122, 0.25);
+        outline: none;
+    }
+
+    /* Placeholder style */
+    ::placeholder {
+        color: #999;
+        font-style: italic;
+    }
+
+    /* Submit button like “Save” in your image */
+    .btn-save {
+        background-color: #ec407a;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 35px;
+        color: #fff;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-save:hover {
+        background-color: #c2185b;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(194, 24, 91, 0.3);
+    }
+
+    /* Feedback display cards */
+    .feedback-card {
+        background: #fff;
+        border-left: 5px solid #ec407a;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+    }
+
+    .feedback-card h5 {
+        color: #c2185b;
+        font-weight: 600;
+    }
+
+    .star {
+        display: inline-block;
+        width: 22px;
+        height: 22px;
+        clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+
+    .star.filled {
+        background: linear-gradient(90deg, #fbc02d, #fff176);
+    }
+
+    .star.empty {
+        background: #ddd;
+    }
+
+    .award-badge {
+        background-color: #ec407a;
+        color: #fff;
+        border-radius: 15px;
+        padding: 4px 10px;
+        font-size: 0.9rem;
+        margin-left: 8px;
+    }
+</style>
+{% endblock %}

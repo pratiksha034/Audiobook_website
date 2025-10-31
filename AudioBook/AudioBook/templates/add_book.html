@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'पुस्तक जोडा' if lang=='mr' else 'Add New Book' }}</h2>
+
+<form method="POST" enctype="multipart/form-data" class="form">
+    <label>Title:</label>
+    <input type="text" name="title" required>
+
+    <label>Author:</label>
+    <input type="text" name="author" required>
+
+    <label>Description:</label>
+    <textarea name="description" required></textarea>
+
+    <label>Price:</label>
+    <input type="number" step="0.01" name="price" required>
+
+    <label>Front Image:</label>
+    <input type="file" name="front_image" accept="image/*">
+
+    <label>Back Image:</label>
+    <input type="file" name="back_image" accept="image/*">
+
+    <h3>Availability Platforms</h3>
+    <div id="availability-container">
+        <div class="availability-item">
+            <input type="text" name="platform_name[]" placeholder="Platform Name" required>
+            <input type="text" name="link[]" placeholder="Online Link">
+            <input type="text" name="offline_address[]" placeholder="Offline Address">
+        </div>
+    </div>
+    <button type="button" onclick="addAvailability()">Add More Platform</button>
+
+    <h3>Chapters</h3>
+    <div id="chapters-container">
+        <div class="chapter-item">
+            <input type="text" name="chapter_title[]" placeholder="Chapter Title" required>
+            <input type="file" name="chapter_audio[]" accept="audio/*">
+        </div>
+    </div>
+    <button type="button" onclick="addChapter()">Add More Chapter</button>
+
+    <button type="submit">{{ 'जतन करा' if lang=='mr' else 'Save Book' }}</button>
+</form>
+
+<script>
+    function addAvailability() {
+        let container = document.getElementById("availability-container");
+        let div = document.createElement("div");
+        div.classList.add("availability-item");
+        div.innerHTML = `
+            <input type="text" name="platform_name[]" placeholder="Platform Name" required>
+            <input type="text" name="link[]" placeholder="Online Link">
+            <input type="text" name="offline_address[]" placeholder="Offline Address">
+        `;
+        container.appendChild(div);
+    }
+
+    function addChapter() {
+        let container = document.getElementById("chapters-container");
+        let div = document.createElement("div");
+        div.classList.add("chapter-item");
+        div.innerHTML = `
+            <input type="text" name="chapter_title[]" placeholder="Chapter Title" required>
+            <input type="file" name="chapter_audio[]" accept="audio/*">
+        `;
+        container.appendChild(div);
+    }
+</script>
+{% endblock %}

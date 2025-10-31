@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Audiobook Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}">🏠 {{ 'मुखपृष्ठ' if session.get('lang')=='mr' else 'Home' }}</a>
+        <a href="{{ url_for('library') }}">📚 {{ 'लायब्ररी' if session.get('lang')=='mr' else 'Library' }}</a>
+
+        {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('add_book') }}">➕ {{ 'पुस्तक जोडा' if session.get('lang')=='mr' else 'Add Book' }}</a>
+        {% endif %}
+
+        <div class="lang-switch">
+            🌐 <a href="{{ url_for('set_lang', lang='en') }}">English</a> |
+            <a href="{{ url_for('set_lang', lang='mr') }}">मराठी</a>
+        </div>
+
+        <div class="user-nav">
+            {% if session.get('user_id') %}
+            <a href="{{ url_for('logout') }}">🚪 {{ 'Logout' if session.get('lang')=='en' else 'बाहेर पडा' }}</a>
+            {% else %}
+            <a href="{{ url_for('login') }}">🔑 {{ 'Login' if session.get('lang')=='en' else 'लॉगिन' }}</a>
+            <a href="{{ url_for('signup') }}">📝 {{ 'Sign Up' if session.get('lang')=='en' else 'नोंदणी करा' }}</a>
+            <!-- Sign Up link added -->
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+
+</html>

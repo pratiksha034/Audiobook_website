@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2>पुरस्कार जोडा</h2>
+
+    <form method="POST" class="mt-3">
+        <div class="mb-3">
+            <label>पुरस्काराचे नाव (मराठी)</label>
+            <input type="text" name="award_name_mr" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>पुरस्काराची माहिती (मराठी)</label>
+            <textarea name="award_info_mr" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <!-- Hidden English fields (auto-filled by server) -->
+        <input type="hidden" name="award_name_en">
+        <input type="hidden" name="award_info_en">
+
+        <button type="submit" class="btn btn-primary">जोडा</button>
+    </form>
+</div>
+{% endblock %}

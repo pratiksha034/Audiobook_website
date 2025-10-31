@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffd6e8 0%, #ffcce0 100%);
+        /* 🌸 Light pink background */
+        color: #333;
+        min-height: 100vh;
+        padding-top: 70px;
+    }
+
+    /* --- Navbar Styles --- */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 10px 20px;
+        z-index: 1000;
+    }
+
+    .navbar a {
+        color: #4a4a4a;
+        text-decoration: none;
+        padding: 8px 15px;
+        margin-right: 15px;
+        font-weight: 500;
+        border-radius: 6px;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .navbar a:hover {
+        background: #ffe6f2;
+        color: #b30059;
+    }
+
+    .navbar .btn-success,
+    .navbar .btn-warning {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        margin-left: 10px;
+        margin-right: 15px;
+        text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar .lang-switch {
+        margin-left: auto;
+        margin-right: 20px;
+        color: #777;
+    }
+
+    .navbar .lang-switch a {
+        padding: 5px 8px;
+        color: #b30059;
+        font-weight: 600;
+    }
+
+    .navbar .lang-switch a:hover {
+        background: transparent;
+        text-decoration: underline;
+    }
+
+    .navbar .user-nav a {
+        margin-left: 10px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    /* Container Styling */
+    .container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(179, 0, 89, 0.15);
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+        animation: fadeInUp 0.8s ease-out;
+        margin: 20px auto;
+    }
+
+    /* Heading Styling */
+    h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #b30059;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    h2::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #ff4da6, #b30059);
+        margin: 10px auto;
+        border-radius: 2px;
+    }
+
+    /* Form Styling */
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    label {
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ffb3cc;
+        border-radius: 10px;
+        font-size: 1rem;
+        background: #fff0f6;
+        transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+        border-color: #b30059;
+        box-shadow: 0 0 10px rgba(179, 0, 89, 0.3);
+        outline: none;
+        background: #fff;
+    }
+
+    /* Button Styling */
+    button {
+        padding: 15px 30px;
+        background: linear-gradient(135deg, #b30059, #ff4da6);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(179, 0, 89, 0.2);
+        align-self: center;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(179, 0, 89, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .container {
+            padding: 20px;
+            margin: 10px auto;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        input[type="text"],
+        textarea {
+            padding: 12px;
+        }
+
+        button {
+            padding: 12px 25px;
+        }
+
+        .navbar {
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 8px 10px;
+        }
+
+        .navbar a {
+            margin-right: 5px;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+
+        .navbar .lang-switch,
+        .navbar .user-nav {
+            margin-top: 5px;
+        }
+
+        body {
+            padding-top: 100px;
+        }
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container mt-5">
+    <h2>पुरस्कार जोडा</h2>
+    <form method="POST" class="mt-3">
+        <div class="mb-3">
+            <label>पुरस्काराचे नाव (मराठी)</label>
+            <input type="text" name="award_name_mr" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>पुरस्काराची माहिती (मराठी)</label>
+            <textarea name="award_info_mr" class="form-control" rows="3" required></textarea>
+        </div>
+        <input type="hidden" name="award_name_en">
+        <input type="hidden" name="award_info_en">
+        <button type="submit" class="btn btn-primary">जोडा</button>
+    </form>
+</div>
+
+<script>
+    document.querySelector('form').addEventListener('submit', function (e) {
+        const inputs = document.querySelectorAll('input[required], textarea[required]');
+        let valid = true;
+        inputs.forEach(input => {
+            if (!input.value.trim()) {
+                input.style.borderColor = 'red';
+                valid = false;
+            } else {
+                input.style.borderColor = '#ffb3cc';
+            }
+        });
+        if (!valid) {
+            e.preventDefault();
+            alert('कृपया सर्व आवश्यक फील्ड भरा.');
+        }
+    });
+</script>
+{% endblock %}

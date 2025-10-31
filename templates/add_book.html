@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5 text-center">
+    <h2 class="text-center mb-5">
+        {{ 'पुस्तक जोडा' if session.get('lang')=='mr' else 'Add New Book' }}
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data" class="inner-container mx-auto" onsubmit="return validateForm()">
+
+        <h4 class="mb-4 text-center">
+            {{ 'पुस्तक तपशील' if session.get('lang')=='mr' else 'Book Details' }}
+        </h4>
+
+        <div class="card shadow-sm mb-5">
+            <div class="mb-4">
+                <label class="form-label">{{ 'शीर्षक' if session.get('lang')=='mr' else 'Title' }}</label>
+                <input type="text" name="title" class="form-control form-control-lg mx-auto input-wide"
+                    placeholder="{{ 'पुस्तकाचे शीर्षक प्रविष्ट करा' if session.get('lang')=='mr' else 'Enter book title' }}"
+                    required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">{{ 'लेखक' if session.get('lang')=='mr' else 'Author' }}</label>
+                <input type="text" name="author" class="form-control form-control-lg mx-auto input-wide"
+                    placeholder="{{ 'लेखकाचे नाव प्रविष्ट करा' if session.get('lang')=='mr' else 'Enter author name' }}"
+                    required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">{{ 'शैली' if session.get('lang')=='mr' else 'Genre' }}</label>
+                <select name="genre" class="form-select form-select-lg mx-auto input-wide" required>
+                    <option value="" disabled selected>
+                        {{ 'एक शैली निवडा' if session.get('lang')=='mr' else 'Select a Genre' }}
+                    </option>
+                    <option value="Fiction">{{ 'कादंबरी' if session.get('lang')=='mr' else 'Fiction' }}</option>
+                    <option value="Non-Fiction">{{ 'नॉन-फिक्शन' if session.get('lang')=='mr' else 'Non-Fiction' }}
+                    </option>
+                    <option value="Thriller">{{ 'थ्रिलर' if session.get('lang')=='mr' else 'Thriller' }}</option>
+                    <option value="Mystery">{{ 'गूढ' if session.get('lang')=='mr' else 'Mystery' }}</option>
+                    <option value="Science Fiction">{{ 'विज्ञान कल्पनारम्यता' if session.get('lang')=='mr' else 'Science
+                        Fiction' }}</option>
+                    <option value="Fantasy">{{ 'काल्पनिक' if session.get('lang')=='mr' else 'Fantasy' }}</option>
+                    <option value="Biography">{{ 'आत्मचरित्र' if session.get('lang')=='mr' else 'Biography' }}</option>
+                    <option value="History">{{ 'इतिहास' if session.get('lang')=='mr' else 'History' }}</option>
+                    <option value="Poetry">{{ 'कविता' if session.get('lang')=='mr' else 'Poetry' }}</option>
+                    <option value="Self-Help">{{ 'स्वत:ची मदत' if session.get('lang')=='mr' else 'Self-Help' }}</option>
+                    <option value="Children's">{{ 'बालसाहित्य' if session.get('lang')=='mr' else "Children's" }}
+                    </option>
+                    <option value="Other">{{ 'इतर' if session.get('lang')=='mr' else 'Other' }}</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">{{ 'वर्णन' if session.get('lang')=='mr' else 'Description' }}</label>
+                <textarea name="description" class="form-control form-control-lg mx-auto input-wide" rows="5"
+                    placeholder="{{ 'पुस्तकाचे वर्णन प्रविष्ट करा' if session.get('lang')=='mr' else 'Enter book description' }}"
+                    required></textarea>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-5">
+                    <label class="form-label">{{ 'किंमत' if session.get('lang')=='mr' else 'Price' }}</label>
+                    <input type="number" step="0.01" name="price" id="price-input" class="form-control form-control-lg"
+                        placeholder="{{ 'केवळ अंक प्रविष्ट करा' if session.get('lang')=='mr' else 'Enter digits only' }}"
+                        required>
+                </div>
+
+                <div class="col-md-5">
+                    <label class="form-label">{{ 'सामोरील प्रतिमा' if session.get('lang')=='mr' else 'Front Image'
+                        }}</label>
+                    <input type="file" name="front_image" class="form-control form-control-lg" accept="image/*">
+                </div>
+
+                <div class="col-md-5">
+                    <label class="form-label">{{ 'मागील प्रतिमा' if session.get('lang')=='mr' else 'Back Image'
+                        }}</label>
+                    <input type="file" name="back_image" class="form-control form-control-lg" accept="image/*">
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-5">
+            <h4 class="mb-4">{{ 'उपलब्धता प्लॅटफॉर्म' if session.get('lang')=='mr' else 'Availability Platforms' }}</h4>
+            <div id="availability-container">
+                <div class="availability-item row justify-content-center mb-3">
+                    <div class="col-md-4">
+                        <input type="text" name="platform_name[]" class="form-control"
+                            placeholder="{{ 'प्लॅटफॉर्मचे नाव' if session.get('lang')=='mr' else 'Platform Name' }}"
+                            required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" name="link[]" class="form-control"
+                            placeholder="{{ 'ऑनलाइन लिंक' if session.get('lang')=='mr' else 'Online Link' }}">
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" name="offline_address[]" class="form-control"
+                            placeholder="{{ 'ऑफलाइन पत्ता' if session.get('lang')=='mr' else 'Offline Address' }}">
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline-primary btn-sm mt-3" onclick="addAvailability()">
+                {{ 'अधिक जोडा' if session.get('lang')=='mr' else 'Add More Platform' }}
+            </button>
+        </div>
+
+        <div class="card shadow-sm mb-5">
+            <h4 class="mb-4">{{ 'अध्याय' if session.get('lang')=='mr' else 'Chapters' }}</h4>
+            <div id="chapters-container">
+                <div class="chapter-item row justify-content-center mb-3">
+                    <div class="col-md-8">
+                        <input type="text" name="chapter_title[]" class="form-control"
+                            placeholder="{{ 'अध्यायाचे शीर्षक' if session.get('lang')=='mr' else 'Chapter Title' }}"
+                            required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="file" name="chapter_audio[]" class="form-control" accept="audio/*">
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline-primary btn-sm mt-3" onclick="addChapter()">
+                {{ 'अधिक जोडा' if session.get('lang')=='mr' else 'Add More Chapter' }}
+            </button>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg px-5">
+                {{ 'जतन करा' if session.get('lang')=='mr' else 'Save Book' }}
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    body {
+        background-color: #ffe6f2 !important;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+        max-width: 1140px;
+        /* same width as Bootstrap container */
+        margin: 0 auto;
+    }
+
+    .inner-container {
+        width: 100%;
+        background-color: #fff0f6;
+        border-radius: 25px;
+        padding: 40px 60px;
+        box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+        text-align: center;
+    }
+
+    .card {
+        background-color: #fff5fa;
+        border: 1px solid #ffb6c1;
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(255, 182, 193, 0.3);
+    }
+
+    h2,
+    h4 {
+        color: #cc3366;
+        font-weight: bold;
+    }
+
+    .form-label {
+        color: #cc3366;
+        font-weight: 600;
+    }
+
+    .form-control,
+    .form-select {
+        border: 2px solid #ffcce0;
+        border-radius: 12px;
+        text-align: center;
+        width: 95%;
+        margin: 0 auto;
+    }
+
+    .input-wide {
+        width: 90% !important;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #ff80aa;
+        box-shadow: 0 0 10px rgba(255, 128, 170, 0.4);
+    }
+
+    .btn-primary {
+        background-color: #ff80aa;
+        border: none;
+        border-radius: 30px;
+        font-weight: 600;
+    }
+
+    .btn-primary:hover {
+        background-color: #ff4d88;
+    }
+
+    .btn-outline-primary {
+        border-color: #ff80aa;
+        color: #ff80aa;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: #ff80aa;
+        color: white;
+    }
+</style>
+{% endblock %}

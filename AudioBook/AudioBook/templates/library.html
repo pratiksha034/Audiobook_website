@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">{{ 'सर्व पुस्तके' if lang=='mr' else 'All Books' }}</h2>
+
+    <!-- Search Form -->
+    <form method="GET" action="{{ url_for('library') }}" class="mb-4 text-center">
+        <input type="text" name="q" placeholder="{{ 'पुस्तक शोधा...' if lang=='mr' else 'Search book...' }}"
+            value="{{ search_query or '' }}" class="form-control d-inline-block" style="width: 300px;">
+        <button type="submit" class="btn btn-primary">{{ 'शोधा' if lang=='mr' else 'Search' }}</button>
+    </form>
+
+    <!-- Book Cards -->
+    <div class="row g-4">
+        {% if books %}
+        {% for book in books %}
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 shadow-sm text-center">
+                {% if book.front_image %}
+                <img src="{{ book.front_image }}" class="card-img-top" alt="Book Image">
+                {% else %}
+                <img src="{{ url_for('static', filename='images/default_book.png') }}" class="card-img-top"
+                    alt="Book Image">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ book.title }}</h5> <!-- Use `title` only -->
+                    <p class="card-text">{{ book.author }}</p>
+                    <a class="btn btn-custom" href="{{ url_for('book_detail', book_id=book.id) }}">
+                        {{ 'अधिक वाचा' if lang=='mr' else 'Read More' }}
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="col-12 text-center mt-4">
+            <h5>{{ 'कोणतीही पुस्तके सापडली नाहीत.' if lang=='mr' else 'No books found.' }}</h5>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

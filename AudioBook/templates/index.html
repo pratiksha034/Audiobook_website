@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="home-container text-center mt-4">
+
+    <h1>{{ 'ऑडिओबुक वेबसाईटमध्ये आपले स्वागत आहे' if lang=='mr' else 'Welcome to Audiobook Website' }}</h1>
+    <p>{{ 'पुस्तके ऐका आणि वाचा' if lang=='mr' else 'Listen and read books' }}</p>
+
+    <!-- Writer Info -->
+    <div class="writer-info mt-5">
+        <!-- Circular Photo -->
+        <img src="{{ url_for('static', filename='images/arvind_kale.jpg') }}" alt="Arvind Kale" class="rounded-circle"
+            style="width: 200px; height: 200px; object-fit: cover; border: 3px solid #555;">
+
+        <!-- Writer Name -->
+        <h2 class="mt-3">{{ 'लेखक: अरविंद कळे' if lang=='mr' else 'Author: Arvind Kale' }}</h2>
+
+        <!-- Short Bio -->
+        <p>{{
+            'अरविंद कळे हे एक प्रसिद्ध लेखक आहेत ज्यांनी अनेक प्रेरणादायी पुस्तके लिहिली आहेत.'
+            if lang=='mr' else
+            'Arvind Kale is a renowned author who has written many inspirational books.'
+            }}</p>
+
+        <!-- Quote -->
+        <blockquote class="mt-3" style="font-style: italic; color: #555;">
+            "{{ 'वाचन ही आत्म्याची खाद्य आहे.' if lang=='mr' else 'Reading is food for the soul.' }}"
+        </blockquote>
+    </div>
+
+</div>
+{% endblock %}

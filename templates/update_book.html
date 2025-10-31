@@ -1,0 +1,165 @@
+{% block content %}
+<style>
+    body {
+        background-color: #ffe6f0;
+        /* soft light pink background */
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    /* Remove base.html line */
+    hr {
+        display: none !important;
+    }
+
+    .container {
+        background-color: #fff0f5;
+        padding: 50px 70px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(255, 182, 193, 0.4);
+        text-align: center;
+        width: 85%;
+        max-width: 950px;
+    }
+
+    h2 {
+        color: #b30059;
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+
+    .language-selector {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .language-selector label {
+        font-weight: 600;
+        color: #99004d;
+    }
+
+    select {
+        padding: 8px 14px;
+        border: 2px solid #ffb6c1;
+        border-radius: 8px;
+        background-color: #fff;
+        color: #660033;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    select:focus {
+        outline: none;
+        border-color: #ff66b2;
+        box-shadow: 0 0 8px #ff99cc;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    label {
+        display: block;
+        font-weight: 600;
+        color: #99004d;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ffb6c1;
+        border-radius: 8px;
+        font-size: 16px;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #ff66b2;
+        box-shadow: 0 0 8px #ff99cc;
+    }
+
+    .btn {
+        padding: 10px 25px;
+        font-size: 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background-color: #ff66b2;
+        border: none;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #e60073;
+    }
+
+    .btn-secondary {
+        background-color: #ffcce0;
+        border: none;
+        color: #660033;
+    }
+
+    .btn-secondary:hover {
+        background-color: #ff99c2;
+    }
+</style>
+
+<div class="container mt-5">
+    <!-- Language Selector -->
+
+
+    <h2 id="pageTitle">{{ 'Add New Chapter Audio/नवीन अध्याय ऑडिओ जोडा' if lang=='en' else 'नवीन अध्याय ऑडिओ जोडा' }}
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label id="chapterLabel">{{ 'Chapter Title/अध्यायाचे शीर्षक:' if lang=='en' else 'अध्यायाचे शीर्षक:'
+                }}</label>
+            <input type="text" name="chapter_title" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label id="audioLabel">{{ 'Audio File/ऑडिओ फाइल:' if lang=='en' else 'ऑडिओ फाइल:' }}</label>
+            <input type="file" name="chapter_audio" accept="audio/*" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitButton">
+            {{ 'Add Audio/ऑडिओ जोडा' if lang=='en' else 'ऑडिओ जोडा' }}
+        </button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('book_detail', book_id=book_id) }}" class="btn btn-secondary" id="backButton">
+        {{ 'Back / परत जा' if lang=='en' else 'पुस्तक तपशीलांकडे परत जा' }}
+    </a>
+</div>
+
+<script>
+    // Simple frontend-only language switch (no backend change)
+    function changeLanguage(lang) {
+        const isEnglish = lang === 'en';
+
+        document.getElementById('pageTitle').innerText = isEnglish ? 'Add New Chapter Audio/नवीन अध्याय ऑडिओ जोडा' : 'नवीन अध्याय ऑडिओ जोडा';
+        document.getElementById('chapterLabel').innerText = isEnglish ? 'Chapter Title/अध्यायाचे शीर्षक:' : 'अध्यायाचे शीर्षक:';
+        document.getElementById('audioLabel').innerText = isEnglish ? 'Audio File/ऑडिओ फाइल:' : 'ऑडिओ फाइल:';
+        document.getElementById('submitButton').innerText = isEnglish ? 'Add Audio/ऑडिओ जोडा' : 'ऑडिओ जोडा';
+        document.getElementById('backButton').innerText = isEnglish ? 'Back /परत जा' : 'पुस्तक तपशीलांकडे परत जा';
+    }
+</script>
+{% endblock %}

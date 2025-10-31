@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5 page-wrapper text-center">
+
+    <h2 class="text-center mb-5 fw-bold page-title">{{ 'सर्व पुस्तके' if lang=='mr' else 'All Books' }}</h2>
+
+    <div class="d-flex justify-content-center mb-5">
+        <form method="GET" action="{{ url_for('library') }}"
+            class="d-inline-flex justify-content-center flex-wrap gap-2 search-form">
+
+            <input type="text" name="q" placeholder="{{ 'पुस्तक शोधा...' if lang=='mr' else 'Search book...' }}"
+                value="{{ search_query or '' }}" class="form-control search-input me-2">
+
+            <button type="submit" class="btn search-btn">{{ 'शोधा' if lang=='mr' else 'Search' }}</button>
+        </form>
+    </div>
+
+    {% if books %}
+    <div class="books-container">
+        {% for book in books %}
+        <div class="book-card">
+            {% if book.front_image %}
+            <img src="{{ book.front_image }}" alt="Book Cover Image" class="book-img">
+            {% else %}
+            <img src="{{ url_for('static', filename='images/default_book.png') }}" alt="Default Book Image"
+                class="book-img">
+            {% endif %}
+
+            <h5 class="book-title mt-3">{{ book.title }}</h5>
+            <p class="book-author">{{ book.author }}</p>
+
+            {% if book.genre %}
+            <p class="genre-badge">{{ book.genre }}</p>
+            {% endif %}
+
+            <a class="btn read-more-btn mt-2" href="{{ url_for('book_detail', book_id=book.id) }}">
+                {{ 'अधिक वाचा' if lang=='mr' else 'Read More' }}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="col-12 text-center mt-4">
+        <h5>{{ 'कोणतीही पुस्तके सापडली नाहीत.' if lang=='mr' else 'No books found.' }}</h5>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    /* 🌸 Light Pink Theme */
+    body {
+        background-color: #ffeef4;
+        font-family: 'Poppins', sans-serif;
+        text-align: center;
+    }
+
+    .page-wrapper {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 40px 60px;
+        background-color: #fff5f8;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(255, 182, 193, 0.3);
+    }
+
+    .page-title {
+        color: #c2185b;
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin-bottom: 40px;
+    }
+
+    /* 🔍 Search Box */
+    .search-form {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .search-input {
+        width: 350px;
+        padding: 12px 18px;
+        border: 2px solid #f8bbd0;
+        border-radius: 10px;
+        background-color: #fff;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(255, 182, 193, 0.3);
+        text-align: center;
+    }
+
+    .search-input::placeholder {
+        color: #b94d79;
+        opacity: 0.7;
+        font-style: italic;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #ec407a;
+        box-shadow: 0 0 8px rgba(236, 64, 122, 0.3);
+    }
+
+    .search-btn {
+        background-color: #ec407a;
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .search-btn:hover {
+        background-color: #d81b60;
+        transform: translateY(-2px);
+    }
+
+    /* 📚 Horizontal Book Display */
+    .books-container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 25px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 20px;
+        scroll-behavior: smooth;
+    }
+
+    .books-container::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .books-container::-webkit-scrollbar-thumb {
+        background: #ec407a;
+        border-radius: 10px;
+    }
+
+    .books-container::-webkit-scrollbar-track {
+        background: #ffe4ec;
+    }
+
+    .book-card {
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        width: 230px;
+        flex: 0 0 auto;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 18px rgba(236, 64, 122, 0.25);
+    }
+
+    .book-img {
+        border-radius: 10px;
+        height: 250px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .book-title {
+        color: #c2185b;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-top: 12px;
+    }
+
+    .book-author {
+        color: #6b6b6b;
+        font-size: 0.95rem;
+    }
+
+    .genre-badge {
+        background-color: #f8bbd0;
+        color: #6a1b9a;
+        font-weight: 600;
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 8px;
+        margin-top: 8px;
+    }
+
+    .read-more-btn {
+        background-color: #f06292;
+        color: white;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 8px 16px;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .read-more-btn:hover {
+        background-color: #ec407a;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}

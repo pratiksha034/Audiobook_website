@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="login-container-wrapper">
+    <div class="login-container">
+        <h2>{{ 'Login' if session.get('lang','en')=='en' else 'लॉगिन' }}</h2>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-message">
+            {% for msg in messages %}{{ msg }}{% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>{{ 'Email' if session.get('lang','en')=='en' else 'ईमेल' }}:</label>
+            <input type="email" name="email" required>
+
+            <label>{{ 'Password' if session.get('lang','en')=='en' else 'पासवर्ड' }}:</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">{{ 'Login' if session.get('lang','en')=='en' else 'लॉगिन' }}</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* 🌸 Pink Theme Setup */
+    :root {
+        --color-primary: #b30059;
+        --color-accent: #ff66a3;
+        --color-bg: #ffe6f2;
+        --color-text: #343a40;
+        --color-success: #28a745;
+    }
+
+    /* 🌷 Page Background and Center Alignment */
+    .book-detail-page {
+        background-color: var(--color-bg);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 20px;
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+    }
+
+    /* 📖 Main Card */
+    .book-detail-card {
+        background-color: #fff;
+        border-radius: 25px;
+        box-shadow: 0 10px 25px rgba(179, 0, 89, 0.2);
+        padding: 40px 50px;
+        max-width: 1000px;
+        width: 100%;
+        transition: all 0.4s ease;
+        text-align: center;
+        margin: auto;
+    }
+
+    .book-detail-card:hover {
+        box-shadow: 0 15px 35px rgba(179, 0, 89, 0.3);
+        transform: translateY(-2px);
+    }
+
+    /* 💖 Buttons */
+    .book-action-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 10px 30px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .book-action-btn.btn-secondary {
+        background-color: #bfbfbf;
+        color: #fff;
+    }
+
+    .book-action-btn.btn-secondary:hover {
+        background-color: #a6a6a6;
+        transform: scale(1.05);
+    }
+
+    .book-action-btn.btn-primary {
+        background: linear-gradient(135deg, #b30059, #ff4da6);
+        color: white;
+        box-shadow: 0 4px 12px rgba(179, 0, 89, 0.3);
+    }
+
+    .book-action-btn.btn-primary:hover {
+        background: linear-gradient(135deg, #ff4da6, #b30059);
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px rgba(255, 77, 166, 0.4);
+    }
+
+    /* 🖼 Book Cover Images (Horizontal & Centered) */
+    .book-images-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        margin-bottom: 40px;
+        flex-wrap: nowrap;
+    }
+
+    .book-cover-container {
+        max-width: 220px;
+        max-height: 320px;
+        border-radius: 15px;
+        overflow: hidden;
+        background-color: #fff0f6;
+        border: 3px solid var(--color-accent);
+        box-shadow: 0 5px 15px rgba(179, 0, 89, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .book-cover-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.3s ease;
+    }
+
+    .book-cover-container:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(179, 0, 89, 0.3);
+    }
+
+    .book-image-label {
+        font-weight: 600;
+        color: var(--color-primary);
+        margin-top: 8px;
+    }
+
+    /* ✨ Title & Info */
+    .book-title {
+        color: var(--color-primary);
+        font-size: 2.8rem;
+        font-weight: 700;
+        border-bottom: 3px solid var(--color-accent);
+        display: inline-block;
+        padding-bottom: 8px;
+        margin-bottom: 25px;
+    }
+
+    .book-author-info {
+        font-size: 1.1rem;
+        color: var(--color-text);
+        margin-bottom: 30px;
+    }
+
+    .book-author-info b {
+        color: var(--color-primary);
+    }
+
+    .book-price {
+        color: var(--color-success);
+        font-weight: 700;
+    }
+
+    /* 📘 Description Box */
+    .book-description-box {
+        background-color: #fff0f6;
+        border: 2px solid #ffb3cc;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 3px 10px rgba(179, 0, 89, 0.1);
+        color: #333;
+        font-style: italic;
+        max-width: 850px;
+        margin: 0 auto 40px;
+    }
+
+    /* 📚 Section Headings */
+    h2 {
+        color: var(--color-primary);
+        font-weight: 700;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--color-accent);
+        display: inline-block;
+        padding-bottom: 6px;
+    }
+
+    /* 💎 Responsive */
+    @media (max-width: 768px) {
+        .book-images-container {
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .book-detail-card {
+            padding: 25px;
+        }
+
+        .book-title {
+            font-size: 2rem;
+        }
+
+        .book-cover-container {
+            max-width: 160px;
+            max-height: 240px;
+        }
+    }
+</style>
+
+<div class="book-detail-page">
+    <div class="card bg-white book-detail-card">
+
+
+
+        <!-- 🖼 Centered Horizontal Book Images -->
+        <div class="book-images-container">
+            {% if book.front_image %}
+            <div class="text-center book-cover-container">
+                <img src="{{ url_for('static', filename=book.front_image.split('static/')[-1]) }}"
+                    class="img-fluid book-cover-image" alt="Front Cover">
+                <p class="mt-2 book-image-label">{{ 'Front Cover' if lang=='en' else 'समोरचा मुखपृष्ठ' }}</p>
+            </div>
+            {% endif %}
+            {% if book.back_image %}
+            <div class="text-center book-cover-container">
+                <img src="{{ url_for('static', filename=book.back_image.split('static/')[-1]) }}"
+                    class="img-fluid book-cover-image" alt="Back Cover">
+                <p class="mt-2 book-image-label">{{ 'Back Cover' if lang=='en' else 'मागचा मुखपृष्ठ' }}</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <h1 class="book-title">{{ book.title_mr if lang=='mr' else book.title_en }}</h1>
+
+        <p class="book-author-info">
+            <b><i class="bi bi-person-circle me-1"></i> {{ 'Author' if lang=='en' else 'लेखक' }}:</b>
+            {{ book.author }}
+            <span class="mx-2">|</span>
+            <b><i class="bi bi-tag-fill me-1"></i> {{ 'Price' if lang=='en' else 'किंमत' }}:</b>
+            <span class="book-price">₹{{ book.price }}</span>
+        </p>
+
+        <div class="book-description-box">
+            <p class="mb-0">{{ book.description }}</p>
+        </div>
+
+        <h2><i class="bi bi-headset me-2"></i> {{ 'Chapters' if lang=='en' else 'प्रकरणे' }}</h2>
+        <ul class="book-list-group mb-5">
+            {% for ch in chapters %}
+            <li class="list-group-item chapter-item">
+                <span>{{ ch.chapter_title }}</span>
+                {% if ch.audio_file %}
+                <audio controls class="chapter-audio mt-2">
+                    <source src="{{ url_for('static', filename='uploads/chapter_audio/' ~ ch.audio_file) }}"
+                        type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <h2><i class="bi bi-shop-window me-2"></i> {{ 'Availability' if lang=='en' else 'उपलब्धता' }}</h2>
+        <ul class="book-list-group mb-5">
+            {% for av in availability %}
+            <li class="list-group-item availability-item">
+                <span class="fw-bold fs-5">{{ av.platform_name }}</span>
+                <div class="mt-2">
+                    {% if av.link %}
+                    <a href="{{ av.link }}" target="_blank" class="availability-link">
+                        <i class="bi bi-link-45deg"></i> {{ 'Online Link' if lang=='en' else 'ऑनलाइन लिंक' }}
+                    </a>
+                    {% endif %}
+                    {% if av.offline_address %}
+                    <p class="mt-2 text-muted small"><i class="bi bi-geo-alt me-1"></i> {{ av.offline_address }}</p>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap pt-3">
+            <a href="{{ url_for('library') }}" class="btn btn-secondary book-action-btn">
+                <i class="bi bi-arrow-left"></i> {{ 'Back' if lang=='en' else 'परत' }}
+            </a>
+
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('update_book', book_id=book.id) }}" class="btn btn-primary book-action-btn">
+                <i class="bi bi-pencil-square"></i> {{ 'Update Book' if lang=='en' else 'पुस्तक अद्यतनित करा' }}
+            </a>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

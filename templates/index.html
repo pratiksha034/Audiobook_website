@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* =======================================================
+       ADVANCED CSS FOR AUTHOR PAGE - LIGHT PINK PALETTE & BODY BACKGROUND
+       ======================================================= */
+    :root {
+        /* Light Pink Palette */
+        --page-primary: #F48FB1;
+        /* Light Pink */
+        --page-dark: #E91E63;
+        /* Vibrant Pink (used for contrast text) */
+        --page-accent: #BA68C8;
+        /* Lighter Purple Accent */
+        --light-bg: #FFF5F7;
+        /* Very light pink background (for body) */
+        --awards-section-bg: #fcf6f8;
+        /* Very subtle background for the awards area */
+        --page-shadow-pink: rgba(244, 143, 177, 0.4);
+        --text-color: #4A148C;
+        /* Darker text for readability (deep purple) */
+        --grey-text: #6c757d;
+    }
+
+    /* --- APPLY LIGHT PINK BACKGROUND TO THE ENTIRE PAGE --- */
+    body {
+        background-color: var(--light-bg) !important;
+        transition: background-color 0.3s ease;
+    }
+
+    /* 1. Author Info Section Layout (Vertical on Small, Horizontal on Large) */
+    .author-main-info {
+        margin-top: 3rem;
+        margin-bottom: 5rem;
+    }
+
+    /* Ensure the columns are vertically centered */
+    .author-main-info .row {
+        align-items: center;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+
+    /* 1. Photo Container & Styling */
+    .writer-photo-container {
+        display: flex;
+        justify-content: center;
+        /* Center the photo inside its column */
+    }
+
+    .writer-photo {
+        /* Apply light pink border and 3D-like glow */
+        border: 5px solid var(--page-primary) !important;
+        box-shadow: 0 0 0 10px rgba(244, 143, 177, 0.2), 0 0 40px var(--page-shadow-pink) !important;
+        transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        width: 300px !important;
+        height: 300px !important;
+        object-fit: cover;
+        border-radius: 50%;
+        /* Ensure rounded shape */
+    }
+
+    @media (min-width: 992px) {
+        .writer-photo {
+            width: 350px !important;
+            height: 350px !important;
+        }
+    }
+
+
+    .writer-photo:hover {
+        transform: scale(1.02) rotate(1deg);
+        box-shadow: 0 0 0 10px rgba(244, 143, 177, 0.3), 0 0 50px var(--page-shadow-pink) !important;
+    }
+
+    /* 2. Name Styling - Gradient Text */
+    .author-text-content {
+        text-align: center;
+        /* Default center on small screens */
+    }
+
+    @media (min-width: 768px) {
+
+        /* Align text to the left of the column on larger screens */
+        .author-text-content {
+            text-align: left;
+            padding-left: 2rem;
+        }
+    }
+
+    .fw-bolder.display-2 {
+        font-size: 3.5rem;
+        background: linear-gradient(45deg, var(--page-primary), var(--page-accent), var(--page-dark));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+
+        display: inline-block;
+        font-weight: 800 !important;
+        margin-bottom: 0.5rem;
+    }
+
+    .author-name-content p {
+        font-size: 1.2rem;
+        color: var(--grey-text);
+    }
+
+    .text-shadow-subtle {
+        text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .text-info {
+        color: #2575fc !important;
+    }
+
+    /* 3. Quote Styling - Glassmorphism Effect */
+    .author-quote-container {
+        max-width: 900px;
+        margin: 3rem auto !important;
+        text-align: center;
+        /* Center the quote box itself */
+    }
+
+    .fw-bold.mb-5 {
+        color: var(--text-color) !important;
+        font-size: 2.2rem !important;
+        position: relative;
+        padding: 30px;
+        border: 1px solid var(--page-primary);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+
+
+    /* =======================================================
+       4. AWARDS SECTION PROFESSIONAL ADJUSTMENT (CENTER ALIGNED)
+       ======================================================= */
+    .awards-section {
+        background-color: var(--awards-section-bg);
+        padding: 4rem 2rem;
+        margin-top: 4rem;
+        margin-bottom: 4rem;
+        border-radius: 20px;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        /* Center everything inside */
+    }
+
+    .awards-section h3 {
+        color: var(--page-dark) !important;
+        padding-bottom: 15px;
+        margin-bottom: 3rem !important;
+        border-bottom: 3px solid var(--page-accent);
+        display: inline-block;
+        /* Essential for centering the border line */
+    }
+
+    .awards-section .award-card {
+        border-top: 5px solid var(--page-primary) !important;
+        border-radius: 15px;
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        padding: 25px;
+        background-color: var(--award-bg) !important;
+        border: 1px solid rgba(244, 143, 177, 0.1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .awards-section .award-card:hover {
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25) !important;
+        transform: translateY(-10px) !important;
+        border-top: 5px solid var(--page-accent) !important;
+    }
+
+    .award-icon {
+        font-size: 4rem !important;
+        margin-bottom: 10px !important;
+        background: -webkit-linear-gradient(45deg, #FFD700, var(--page-primary), var(--page-accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+
+    }
+
+    .awards-section .card-title {
+        font-size: 1.6rem !important;
+        font-weight: 700;
+        color: var(--page-dark);
+    }
+
+    .awards-section .card-text {
+        font-size: 1rem !important;
+        line-height: 1.5;
+        margin-top: 10px;
+        flex-grow: 1;
+    }
+
+    .awards-section .card-footer {
+        padding: 10px 0 0 0;
+        background-color: transparent !important;
+    }
+
+    /* Media query for award cards (2 columns on larger screens) */
+    @media (min-width: 768px) {
+
+        /* Ensure the award cards are contained and centered properly */
+        .awards-section .row.justify-content-center {
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+</style>
+
+<div class="container py-5">
+
+    <div class="author-main-info">
+        <div class="row">
+
+            <div class="col-12 col-md-5 d-flex justify-content-center">
+                <div class="writer-photo-container">
+                    <img src="{{ author_info['photo_path'] }}" alt="Author Photo" class="writer-photo shadow-lg">
+                </div>
+            </div>
+
+            <div class="col-12 col-md-7">
+                <div class="author-text-content">
+                    <div class="author-name-content">
+                        <h1 class="fw-bolder mb-0 display-2 text-info text-shadow-subtle"
+                            style="color:#2575fc !important; padding-left: 290px;">
+                            Arvind Kale
+                        </h1>
+                        <p class="text-muted fst-italic mt-1" style=" padding-left: 380px;">Author & Speaker</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="author-quote-container">
+        <h2 class="fw-bold mb-5" style="color:#6a11cb;">
+            {{ author_info['quote_mr'] if lang=='mr' else author_info['quote_en'] }}
+        </h2>
+    </div>
+
+    {% set colors = ['#e6f7ff', '#f0fff0', '#fff5e6', '#ffe6e6', '#f5f5f5'] %}
+    <div class="awards-section pt-5">
+        <h3 class="fw-bold mb-5 text-center display-5">
+            <i class="bi bi-trophy-fill me-3" style="color: gold;"></i> {{ 'पुरस्कार' if lang=='mr' else 'Awards' }}
+        </h3>
+
+        {% if awards %}
+        <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+            {% for award in awards %}
+            <div class="col">
+                <div class="card h-100 shadow-lg border-0 award-card"
+                    style="--award-bg: {{ colors[loop.index0 % colors|length] }};">
+                    <div class="card-body d-flex flex-column text-center">
+
+                        <div class="mb-3">
+                            <i class="bi bi-award-fill award-icon mb-2" style="color: #ffc107;"></i>
+                            <h4 class="card-title fw-bolder mb-1 text-dark" style="font-size: 1.5rem;">
+                                {{ award.award_name_mr if lang=='mr' else award.award_name_en }}
+                            </h4>
+                        </div>
+
+                        <p class="card-text text-muted fst-italic mt-auto" style="font-size: 0.95rem;">
+                            {{ award.award_info_mr if lang=='mr' else award.award_info_en }}
+                        </p>
+                    </div>
+
+                    {% if session.get('role') == 'admin' %}
+                    <div class="card-footer bg-transparent border-top-0 text-end">
+                        <form action="{{ url_for('delete_award', award_id=award.id) }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger delete-btn"
+                                onclick="return confirm('Are you sure you want to delete this award?');"
+                                title="{{ 'Delete' if lang!='mr' else 'हटवा' }}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center mt-3 fs-5 text-muted fst-italic">{{ 'कोणतेही पुरस्कार नाहीत.' if lang=='mr' else 'No
+            awards yet.' }}</p>
+        {% endif %}
+    </div>
+    <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2025/10/28/07/20251028071353-DA47ZVJ5.js" defer></script>
+
+</div>
+
+{% endblock %}

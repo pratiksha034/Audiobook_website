@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="login-page-wrapper">
+    <div class="login-container text-center">
+        <h2>{{ 'Login' if session.get('lang','en')=='en' else 'लॉगिन' }}</h2>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-message">
+            {% for msg in messages %}{{ msg }}{% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="mb-3 text-start">
+                <label>{{ 'Email' if session.get('lang','en')=='en' else 'ईमेल' }}:</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label>{{ 'Password' if session.get('lang','en')=='en' else 'पासवर्ड' }}:</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <button type="submit">{{ 'Login' if session.get('lang','en')=='en' else 'लॉगिन' }}</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* 🌸 Soft Pink Palette */
+    :root {
+        --primary: #ffb6c1;
+        --primary-dark: #ff4d88;
+        --accent: #fce4ec;
+        --bg-light: #fff0f5;
+        --text-dark: #4a004d;
+        --white: #ffffff;
+    }
+
+    /* Ensure navbar & content match base.html width */
+    body {
+        background-color: var(--bg-light) !important;
+        font-family: "Poppins", sans-serif;
+        color: var(--text-dark);
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* Page wrapper centered within base container width */
+    .login-page-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: 1200px;
+        /* Matches your base.html container width */
+        margin: 0 auto;
+        padding: 60px 20px;
+    }
+
+    /* Login card styling */
+    .login-container {
+        background-color: var(--white);
+        border-radius: 20px;
+        padding: 50px 60px;
+        box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+        border: 2px solid var(--primary);
+        width: 100%;
+        max-width: 500px;
+        transition: all 0.3s ease;
+    }
+
+    .login-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(255, 105, 180, 0.4);
+    }
+
+    h2 {
+        color: var(--primary-dark);
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    label {
+        font-weight: 600;
+        color: var(--text-dark);
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1rem;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid var(--primary);
+        background-color: #fffafc;
+        outline: none;
+        transition: 0.3s;
+        font-size: 1rem;
+    }
+
+    input:focus {
+        border-color: var(--primary-dark);
+        box-shadow: 0 0 8px rgba(255, 105, 180, 0.4);
+    }
+
+    button[type="submit"] {
+        background-color: var(--primary-dark);
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 15px;
+        transition: 0.3s;
+    }
+
+    button[type="submit"]:hover {
+        background-color: var(--primary);
+        color: var(--text-dark);
+        box-shadow: 0 5px 15px rgba(255, 182, 193, 0.5);
+    }
+
+    .flash-message {
+        color: var(--primary-dark);
+        background: #ffe6ef;
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .login-container {
+            padding: 35px 25px;
+        }
+    }
+</style>
+
+{% endblock %}

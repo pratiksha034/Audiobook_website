@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>{{ book.title_mr if lang=='mr' else book.title_en }}</h2>
+<p><b>{{ 'Author' if lang=='en' else 'लेखक' }}:</b> {{ book.author }}</p>
+<p>{{ book.description }}</p>
+<p><b>{{ 'Price' if lang=='en' else 'किंमत' }}:</b> ₹{{ book.price }}</p>
+
+<div class="images">
+    {% if book.front_image %}
+    <img src="{{ url_for('static', filename=book.front_image.split('static/')[-1]) }}" width="200" alt="Front Image">
+    {% endif %}
+    {% if book.back_image %}
+    <img src="{{ url_for('static', filename=book.back_image.split('static/')[-1]) }}" width="200" alt="Back Image">
+    {% endif %}
+</div>
+
+<h3>{{ 'Chapters' if lang=='en' else 'प्रकरणे' }}</h3>
+<ul>
+    {% for ch in chapters %}
+    <li>
+        {{ ch.chapter_title }}
+        {% if ch.audio_file %}
+        - <audio controls>
+            <source src="{{ url_for('static', filename='uploads/chapter_audio/' ~ ch.audio_file) }}" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+<h3>{{ 'Availability' if lang=='en' else 'उपलब्धता' }}</h3>
+<ul>
+    {% for av in availability %}
+    <li>
+        {{ av.platform_name }} :
+        {% if av.link %}<a href="{{ av.link }}" target="_blank">Link</a>{% endif %}
+        {% if av.offline_address %}<p>{{ av.offline_address }}</p>{% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+<a href="{{ url_for('library') }}" class="btn">{{ 'Back' if lang=='en' else 'परत' }}</a>
+{% if session.get('role') == 'admin' %}
+<form action="{{ url_for('delete_book', book_id=book.id) }}" method="POST"
+    onsubmit="return confirm('Are you sure you want to delete this book?');">
+    <button type="submit" class="btn btn-danger">{{ 'Delete Book' if lang=='en' else 'पुस्तक हटवा' }}</button>
+</form>
+{% endif %}
+{% if session.get('role') == 'admin' %}
+<a href="{{ url_for('update_book', book_id=book.id) }}" class="btn btn-primary">
+    {{ 'Update Book' if lang=='en' else 'पुस्तक अद्यतनित करा' }}
+</a>
+{% endif %}
+
+
+
+{% endblock %}
